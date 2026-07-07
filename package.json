@@ -1,0 +1,24 @@
+{
+  "name": "racemake-stint-analysis",
+  "version": "0.1.0",
+  "description": "Ingests a raw telemetry stint and returns a race engineer's read on it.",
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun --watch run src/index.ts",
+    "analyze": "bun run src/cli.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "tsc --noEmit && biome check && bun test"
+  },
+  "dependencies": {
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.5.2",
+    "@types/bun": "^1.1.14",
+    "typescript": "^6.0.3"
+  }
+}

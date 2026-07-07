@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# generated analysis artifacts
+*.report.json
+*.track.svg
+*.delta.json
+
+# env / secrets
+.env
+.env.*
+
+# OS / editor
+.DS_Store
