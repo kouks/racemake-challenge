@@ -20,22 +20,11 @@ describe("API, success paths", () => {
     const res = await app.request("/examples/hard");
     expect(res.status).toBe(200);
     const r = (await res.json()) as any;
-    for (const key of [
-      "meta",
-      "cleaning",
-      "laps",
-      "corners",
-      "cornerThresholds",
-      "loss",
-      "diagnostics",
-      "radioCall",
-    ]) {
+    for (const key of ["meta", "cleaning", "laps", "corners", "cornerThresholds", "loss", "diagnostics", "radioCall"]) {
       expect(r).toHaveProperty(key);
     }
     expect(r.corners).toHaveLength(7);
-    expect(
-      r.laps.filter((l: { kind: string }) => l.kind === "racing"),
-    ).toHaveLength(4);
+    expect(r.laps.filter((l: { kind: string }) => l.kind === "racing")).toHaveLength(4);
     expect(r.cleaning.rejectionReasons).toHaveLength(1); // the one corrupt frame
     expect(r.loss.diagnosis.cornerName).toBe("Turn 2");
     expect(r.loss.primaryShare).toBeGreaterThan(0.75);
@@ -48,9 +37,7 @@ describe("API, success paths", () => {
     expect(res.status).toBe(200);
     const r = (await res.json()) as any;
     expect(r.corners).toHaveLength(5);
-    expect(
-      r.laps.filter((l: { kind: string }) => l.kind === "racing"),
-    ).toHaveLength(2);
+    expect(r.laps.filter((l: { kind: string }) => l.kind === "racing")).toHaveLength(2);
   });
 
   test("GET /examples/:name/track returns an SVG", async () => {
@@ -68,10 +55,7 @@ describe("API, success paths", () => {
   });
 
   test("POST /analyze with a stint document returns a report", async () => {
-    const res = await app.request(
-      "/analyze",
-      json(await Bun.file("fixtures/basic.telemetry.json").text()),
-    );
+    const res = await app.request("/analyze", json(await Bun.file("fixtures/basic.telemetry.json").text()));
     expect(res.status).toBe(200);
     const r = (await res.json()) as any;
     expect(r.corners).toHaveLength(5);
@@ -79,10 +63,7 @@ describe("API, success paths", () => {
   });
 
   test("POST /track with a stint document returns an SVG", async () => {
-    const res = await app.request(
-      "/track",
-      json(await Bun.file("fixtures/hard.telemetry.json").text()),
-    );
+    const res = await app.request("/track", json(await Bun.file("fixtures/hard.telemetry.json").text()));
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("image/svg+xml");
     expect((await res.text()).trimStart()).toStartWith("<svg");
@@ -100,10 +81,7 @@ describe("API, success paths", () => {
   });
 
   test("POST /delta with a stint document returns a trace", async () => {
-    const res = await app.request(
-      "/delta",
-      json(await Bun.file("fixtures/hard.telemetry.json").text()),
-    );
+    const res = await app.request("/delta", json(await Bun.file("fixtures/hard.telemetry.json").text()));
     expect(res.status).toBe(200);
     expect(((await res.json()) as any).totalMs).toBeGreaterThan(400);
   });

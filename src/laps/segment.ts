@@ -61,8 +61,7 @@ function crossingTime(last: DecodedFrame, first: DecodedFrame): number {
 
 function maxGap(frames: DecodedFrame[]): number {
   let g = 0;
-  for (let i = 1; i < frames.length; i++)
-    g = Math.max(g, frames[i]!.ts - frames[i - 1]!.ts);
+  for (let i = 1; i < frames.length; i++) g = Math.max(g, frames[i]!.ts - frames[i - 1]!.ts);
   return g;
 }
 
@@ -98,10 +97,7 @@ export function segmentLaps(frames: DecodedFrame[]): Lap[] {
   const laps: Lap[] = groups.map((g, i) => {
     const startCrossingMs = startCrossings[i]!;
     const endCrossingMs = i + 1 < groups.length ? startCrossings[i + 1]! : null;
-    const lapTimeMs =
-      startCrossingMs !== null && endCrossingMs !== null
-        ? endCrossingMs - startCrossingMs
-        : null;
+    const lapTimeMs = startCrossingMs !== null && endCrossingMs !== null ? endCrossingMs - startCrossingMs : null;
     const positions = g.map((f) => f.pos);
     const boundaryGapMs = Math.max(boundaryGap(i), boundaryGap(i + 1));
     return {
@@ -122,9 +118,7 @@ export function segmentLaps(frames: DecodedFrame[]): Lap[] {
   });
 
   // Median of timed laps sets the outlier band. Falls back gracefully if <1 timed lap.
-  const timedTimes = laps
-    .filter((l) => l.lapTimeMs !== null)
-    .map((l) => l.lapTimeMs!);
+  const timedTimes = laps.filter((l) => l.lapTimeMs !== null).map((l) => l.lapTimeMs!);
   const medTime = timedTimes.length ? median(timedTimes) : NaN;
 
   for (const lap of laps) {
@@ -138,8 +132,7 @@ export function segmentLaps(frames: DecodedFrame[]): Lap[] {
           ? `no start/finish crossing before this lap (starts at pos ${lap.frames[0]!.pos.toFixed(2)})`
           : "no closing start/finish crossing (stint ended mid-lap)",
       );
-      if (lap.minSpeed <= LAP_RULES.stoppedSpeed)
-        notes.push("car came to a stop");
+      if (lap.minSpeed <= LAP_RULES.stoppedSpeed) notes.push("car came to a stop");
       lap.notes = notes;
       continue;
     }
@@ -155,14 +148,9 @@ export function segmentLaps(frames: DecodedFrame[]): Lap[] {
     }
     if (!lap.timingConfident) {
       racing = false;
-      notes.push(
-        `sampling gap ${Math.round(lap.boundaryGapMs)} ms across a start/finish crossing`,
-      );
+      notes.push(`sampling gap ${Math.round(lap.boundaryGapMs)} ms across a start/finish crossing`);
     }
-    if (
-      Number.isFinite(medTime) &&
-      Math.abs(lap.lapTimeMs - medTime) > LAP_RULES.durationBand * medTime
-    ) {
+    if (Number.isFinite(medTime) && Math.abs(lap.lapTimeMs - medTime) > LAP_RULES.durationBand * medTime) {
       racing = false;
       notes.push(
         `lap time ${(lap.lapTimeMs / 1000).toFixed(2)} s is an outlier vs median ${(medTime / 1000).toFixed(2)} s`,
@@ -171,8 +159,7 @@ export function segmentLaps(frames: DecodedFrame[]): Lap[] {
 
     lap.isRacing = racing;
     lap.kind = racing ? "racing" : "outlier";
-    if (racing)
-      notes.push(`clean racing lap, ${(lap.lapTimeMs / 1000).toFixed(3)} s`);
+    if (racing) notes.push(`clean racing lap, ${(lap.lapTimeMs / 1000).toFixed(3)} s`);
     if (racing && lap.maxGapMs > LAP_RULES.gapFlagMs) {
       notes.push(`note: ${Math.round(lap.maxGapMs)} ms coverage hole mid-lap`);
     }

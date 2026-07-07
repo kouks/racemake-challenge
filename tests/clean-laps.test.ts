@@ -16,7 +16,7 @@ const okFrame: DecodedFrame = {
   tyres: { fl: 90, fr: 88, rl: 85, rr: 84 },
 };
 
-describe("item 1: frame validity", () => {
+describe("frame validity", () => {
   test("accepts a normal frame", () => {
     expect(frameRejectReasons(okFrame)).toEqual([]);
   });
@@ -26,7 +26,7 @@ describe("item 1: frame validity", () => {
   });
 });
 
-describe("item 1: lap classification on the real stint", () => {
+describe("lap classification on the real stint", () => {
   test("exactly one corrupt frame is dropped", async () => {
     const a = await bundledAnalysis();
     expect(a.rejected.length).toBe(1);

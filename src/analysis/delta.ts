@@ -50,11 +50,7 @@ export function deltaTrace(best: Lap, worst: Lap, gridSize = 1000): DeltaTrace {
 }
 
 /** The change in cumulative delta across a position window [startPos, endPos) (circular). */
-export function deltaOverWindow(
-  trace: DeltaTrace,
-  startPos: number,
-  endPos: number,
-): number {
+export function deltaOverWindow(trace: DeltaTrace, startPos: number, endPos: number): number {
   const at = (p: number) => interpolate(trace.grid, trace.cumulativeMs, p);
   if (endPos >= startPos) return at(endPos) - at(startPos);
   // window wraps the start/finish line

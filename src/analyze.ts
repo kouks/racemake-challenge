@@ -6,17 +6,8 @@
  */
 
 import type { CornerLapMetrics } from "./analysis/cornerMetrics.ts";
-import {
-  type TyreDiagnostic,
-  tyreDiagnostic,
-  type VmaxDiagnostic,
-  vmaxDiagnostic,
-} from "./analysis/diagnostics.ts";
-import {
-  type CornerDiagnosis,
-  type LossReport,
-  localiseLoss,
-} from "./analysis/loss.ts";
+import { type TyreDiagnostic, tyreDiagnostic, type VmaxDiagnostic, vmaxDiagnostic } from "./analysis/diagnostics.ts";
+import { type CornerDiagnosis, type LossReport, localiseLoss } from "./analysis/loss.ts";
 import { cleanFrames, type FrameRejection } from "./ingest/clean.ts";
 import { decodeFrames } from "./ingest/decode.ts";
 import { type Lap, racingLaps, segmentLaps } from "./laps/segment.ts";
@@ -53,9 +44,7 @@ export function analyzeStint(doc: StintDocument): Analysis {
   const loss = localiseLoss(racing, corners);
   const facts = loss ? buildRadioFacts(loss, corners) : null;
 
-  const best = racing.length
-    ? racing.reduce((a, b) => (b.lapTimeMs! < a.lapTimeMs! ? b : a))
-    : null;
+  const best = racing.length ? racing.reduce((a, b) => (b.lapTimeMs! < a.lapTimeMs! ? b : a)) : null;
   const geometry = best ? reconstructTrack(best, corners) : null;
 
   return {
@@ -167,9 +156,7 @@ export function buildReport(a: Analysis) {
           worstLap: a.loss.worstLap,
           gapMs: Math.round(a.loss.gapMs),
           primaryShare: r3(a.loss.primaryShare),
-          diagnosis: a.loss.diagnosis
-            ? diagnosisSummary(a.loss.diagnosis)
-            : null,
+          diagnosis: a.loss.diagnosis ? diagnosisSummary(a.loss.diagnosis) : null,
           cornerRanking: a.loss.cornerDiagnoses.map((d) => ({
             cornerId: d.cornerId,
             cornerName: d.cornerName,

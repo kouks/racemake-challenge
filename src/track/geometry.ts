@@ -53,11 +53,7 @@ function closeLoop(pts: TrackPoint[]): TrackPoint[] {
   const driftY = pts[n - 1]!.y - pts[0]!.y;
 
   const cum: number[] = [0];
-  for (let i = 1; i < n; i++)
-    cum.push(
-      cum[i - 1]! +
-        Math.hypot(pts[i]!.x - pts[i - 1]!.x, pts[i]!.y - pts[i - 1]!.y),
-    );
+  for (let i = 1; i < n; i++) cum.push(cum[i - 1]! + Math.hypot(pts[i]!.x - pts[i - 1]!.x, pts[i]!.y - pts[i - 1]!.y));
   const total = cum[n - 1]! || 1;
 
   return pts.map((p, i) => {
@@ -69,10 +65,7 @@ function closeLoop(pts: TrackPoint[]): TrackPoint[] {
 function span(pts: TrackPoint[]): number {
   const xs = pts.map((p) => p.x);
   const ys = pts.map((p) => p.y);
-  return Math.max(
-    Math.max(...xs) - Math.min(...xs),
-    Math.max(...ys) - Math.min(...ys),
-  );
+  return Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
 }
 
 /** Below this net/total turning ratio the lap's left and right cancel, a figure-8, not a loop. */
@@ -139,10 +132,7 @@ export function reconstructTrack(lap: Lap, corners: Corner[]): TrackGeometry {
     const c = cornerAtPos(corners, frames[i]!.pos);
     if (c) cornerTurn.set(c.id, (cornerTurn.get(c.id) ?? 0) + dTurn[i]!);
   }
-  const sharpestRaw = Math.max(
-    0,
-    ...[...cornerTurn.values()].map((t) => Math.abs(t)),
-  );
+  const sharpestRaw = Math.max(0, ...[...cornerTurn.values()].map((t) => Math.abs(t)));
 
   let gain: number;
   let winding: number;
@@ -165,9 +155,7 @@ export function reconstructTrack(lap: Lap, corners: Corner[]): TrackGeometry {
   let theta = 0;
   let x = 0;
   let y = 0;
-  const rawPoints: TrackPoint[] = [
-    { x, y, pos: frames[0]!.pos, spd: frames[0]!.spd },
-  ];
+  const rawPoints: TrackPoint[] = [{ x, y, pos: frames[0]!.pos, spd: frames[0]!.spd }];
   for (let i = 1; i < n; i++) {
     theta += gain * dTurn[i]! + kappaBackground * dArc[i]!;
     x += dArc[i]! * Math.cos(theta);
@@ -191,10 +179,7 @@ export function reconstructTrack(lap: Lap, corners: Corner[]): TrackGeometry {
 
 /** Map a lap position to the nearest reconstructed point (for placing corner markers). */
 function pointAtPos(pts: TrackPoint[], pos: number): TrackPoint {
-  return pts.reduce(
-    (a, p) => (Math.abs(p.pos - pos) < Math.abs(a.pos - pos) ? p : a),
-    pts[0]!,
-  );
+  return pts.reduce((a, p) => (Math.abs(p.pos - pos) < Math.abs(a.pos - pos) ? p : a), pts[0]!);
 }
 
 /** Colour a speed as a hue from red (slow) to green (fast). */
@@ -205,11 +190,7 @@ function speedColor(spd: number, lo: number, hi: number): string {
 }
 
 /** Render the reconstructed track as a standalone SVG, coloured by speed, corners marked. */
-export function renderTrackSvg(
-  geo: TrackGeometry,
-  corners: Corner[],
-  width = 800,
-): string {
+export function renderTrackSvg(geo: TrackGeometry, corners: Corner[], width = 800): string {
   const pts = geo.points;
   const xs = pts.map((p) => p.x);
   const ys = pts.map((p) => p.y);

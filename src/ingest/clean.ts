@@ -43,10 +43,8 @@ export function frameRejectReasons(f: DecodedFrame): string[] {
     reasons.push("non-finite channel");
   }
   if (f.pos < 0 || f.pos > 1) reasons.push(`pos out of [0,1]: ${f.pos}`);
-  if (f.spd < 0 || f.spd > LIMITS.spdMax)
-    reasons.push(`spd out of range: ${f.spd}`);
-  if (f.rpm < 0 || f.rpm > LIMITS.rpmMax)
-    reasons.push(`rpm out of range: ${f.rpm}`);
+  if (f.spd < 0 || f.spd > LIMITS.spdMax) reasons.push(`spd out of range: ${f.spd}`);
+  if (f.rpm < 0 || f.rpm > LIMITS.rpmMax) reasons.push(`rpm out of range: ${f.rpm}`);
   if (f.thr < 0 || f.thr > 1) reasons.push(`thr out of [0,1]: ${f.thr}`);
   if (f.brk < 0 || f.brk > 1) reasons.push(`brk out of [0,1]: ${f.brk}`);
   if (f.gear < LIMITS.gearMin || f.gear > LIMITS.gearMax) {

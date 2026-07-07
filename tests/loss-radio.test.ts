@@ -34,7 +34,7 @@ function mkFacts(over: Partial<RadioFacts>): RadioFacts {
   };
 }
 
-describe("item 3: loss localisation", () => {
+describe("loss localisation", () => {
   test("worst lap is 3, best is 2, gap ~0.55s", async () => {
     const a = await bundledAnalysis();
     expect(a.loss!.worstLap).toBe(3);
@@ -56,7 +56,7 @@ describe("item 3: loss localisation", () => {
   });
 });
 
-describe("item 4: radio call guardrail", () => {
+describe("radio call guardrail", () => {
   test("every number in the template traces to a computed value", async () => {
     const a = await bundledAnalysis();
     const facts = buildRadioFacts(a.loss!, a.corners)!;
@@ -81,7 +81,7 @@ describe("item 4: radio call guardrail", () => {
   });
 });
 
-describe("item 4: radio call leads with the dominant, correctly-directed factor", () => {
+describe("radio call leads with the dominant, correctly-directed factor", () => {
   test("over-driven entry (hot in, slow out) is not read as an apex problem", () => {
     // worst entered 13 faster, exited 8 slower, apex within 1 km/h, the loss is the exit
     const f = mkFacts({

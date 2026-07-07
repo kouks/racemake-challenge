@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { decodeFrame, decodeTyres, TEMPERATURE_SCALE } from "../src/ingest/decode.ts";
 import type { WireFrame } from "../src/types.ts";
 
-describe("item 0: fixed-point tyre decode", () => {
+describe("fixed-point tyre decode", () => {
   test("raw 579 decodes to 57.9 C", () => {
     expect(decodeTyres({ fl: 579, fr: 551, rl: 574, rr: 541 })).toEqual({
       fl: 57.9,

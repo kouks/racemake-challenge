@@ -37,10 +37,7 @@ export interface RadioFacts {
   observations: string[];
 }
 
-export function buildRadioFacts(
-  loss: LossReport,
-  corners: Corner[],
-): RadioFacts | null {
+export function buildRadioFacts(loss: LossReport, corners: Corner[]): RadioFacts | null {
   const d: CornerDiagnosis | undefined = loss.diagnosis ?? undefined;
   if (!d?.best || !d.worst) return null;
   const corner = corners.find((c) => c.id === d.cornerId);

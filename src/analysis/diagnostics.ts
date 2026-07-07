@@ -52,13 +52,8 @@ export function tyreDiagnostic(laps: Lap[]): TyreDiagnostic | null {
     meanC[c] = mean(vals);
     maxC[c] = Math.max(...vals);
   }
-  const hottest = corners.reduce(
-    (a, c) => (maxC[c] > maxC[a] ? c : a),
-    corners[0],
-  );
-  const frontRearSpreadC =
-    (meanC.fl + meanC.fr) / 2 - (meanC.rl + meanC.rr) / 2;
-  const leftRightSpreadC =
-    (meanC.fl + meanC.rl) / 2 - (meanC.fr + meanC.rr) / 2;
+  const hottest = corners.reduce((a, c) => (maxC[c] > maxC[a] ? c : a), corners[0]);
+  const frontRearSpreadC = (meanC.fl + meanC.fr) / 2 - (meanC.rl + meanC.rr) / 2;
+  const leftRightSpreadC = (meanC.fl + meanC.rl) / 2 - (meanC.fr + meanC.rr) / 2;
   return { meanC, maxC, hottest, frontRearSpreadC, leftRightSpreadC };
 }

@@ -75,10 +75,7 @@ export function detectCorners(model: TrackModel): CornerDetection {
   // --- derive the two levels and the enter/exit thresholds from the profile itself ---
   const finite = absSteer.filter((x) => Number.isFinite(x));
   const sortedLow = [...finite].sort((a, b) => a - b);
-  const straight = sortedLow.slice(
-    0,
-    Math.max(1, Math.floor(CORNER_PARAMS.baselineFraction * sortedLow.length)),
-  );
+  const straight = sortedLow.slice(0, Math.max(1, Math.floor(CORNER_PARAMS.baselineFraction * sortedLow.length)));
   const baseline = mean(straight);
   const peak = quantile(finite, CORNER_PARAMS.peakQuantile);
   const range = Math.max(peak - baseline, 1e-6);
@@ -120,10 +117,7 @@ export function detectCorners(model: TrackModel): CornerDetection {
   });
 
   segs = segs
-    .filter(
-      (s) =>
-        forwardSpan(s.startPos, s.endPos) >= CORNER_PARAMS.minCornerFraction,
-    )
+    .filter((s) => forwardSpan(s.startPos, s.endPos) >= CORNER_PARAMS.minCornerFraction)
     .sort((a, b) => a.startPos - b.startPos);
 
   // A region's turn direction. Each hysteresis region is single-signed already: for steering to
@@ -162,10 +156,7 @@ export function detectCorners(model: TrackModel): CornerDetection {
 
     const minCov = Math.min(...idx.map((j) => coverage[j]!));
     const sharpness = Math.min(1, (apexSteer - enter) / range);
-    const confidence = Math.max(
-      0,
-      Math.min(1, (minCov / model.lapCount) * (0.5 + 0.5 * sharpness)),
-    );
+    const confidence = Math.max(0, Math.min(1, (minCov / model.lapCount) * (0.5 + 0.5 * sharpness)));
 
     return {
       id: i + 1,

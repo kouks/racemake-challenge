@@ -8,27 +8,18 @@ import { renderTemplate } from "./radio/call.ts";
 import { buildRadioFacts } from "./radio/facts.ts";
 import type { StintDocument } from "./types.ts";
 
-const path =
-  process.argv[2] ?? process.env.STINT_PATH ?? "fixtures/hard.telemetry.json";
+const path = process.argv[2] ?? process.env.STINT_PATH ?? "fixtures/hard.telemetry.json";
 const doc = JSON.parse(await Bun.file(path).text()) as StintDocument;
 const a = analyzeStint(doc);
 
 console.log(`\n=== stint ${doc.session_id}, ${doc.frames.length} frames ===\n`);
 
-console.log(
-  "RECORDER: tyre temps are Celsius×10 (fixed-point). Dropped",
-  a.rejected.length,
-  "corrupt frame(s):",
-);
-for (const r of a.rejected)
-  console.log(
-    `  frame ${r.index} (lap ${r.frame.lap}): ${r.reasons.join("; ")}`,
-  );
+console.log("RECORDER: tyre temps are Celsius×10 (fixed-point). Dropped", a.rejected.length, "corrupt frame(s):");
+for (const r of a.rejected) console.log(`  frame ${r.index} (lap ${r.frame.lap}): ${r.reasons.join("; ")}`);
 
 console.log("\nLAPS:");
 for (const l of a.laps) {
-  const t =
-    l.lapTimeMs !== null ? `${(l.lapTimeMs / 1000).toFixed(3)}s` : "  -    ";
+  const t = l.lapTimeMs !== null ? `${(l.lapTimeMs / 1000).toFixed(3)}s` : "  -    ";
   console.log(
     `  lap ${l.lapNumber}  ${t}  ${l.kind.padEnd(8)}${l.isRacing ? "*" : " "}  ${l.notes[l.notes.length - 1] ?? ""}`,
   );

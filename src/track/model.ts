@@ -35,11 +35,7 @@ interface Resampled {
 }
 
 /** Resample one channel of one lap onto the grid, flagging points that fall inside holes. */
-function resampleLap(
-  lap: Lap,
-  grid: number[],
-  channel: (f: DecodedFrame) => number,
-): Resampled {
+function resampleLap(lap: Lap, grid: number[], channel: (f: DecodedFrame) => number): Resampled {
   // Sort by position and drop duplicate positions so interpolation stays monotonic.
   const byPos = [...lap.frames].sort((a, b) => a.pos - b.pos);
   const pos: number[] = [];
@@ -67,9 +63,7 @@ export function buildTrackModel(laps: Lap[], gridSize = 1000): TrackModel {
   const grid = Array.from({ length: gridSize }, (_, i) => i / gridSize);
   const racing = laps.filter((l) => l.isRacing);
 
-  const absSteerLaps = racing.map((l) =>
-    resampleLap(l, grid, (f) => Math.abs(f.str)),
-  );
+  const absSteerLaps = racing.map((l) => resampleLap(l, grid, (f) => Math.abs(f.str)));
   const steerLaps = racing.map((l) => resampleLap(l, grid, (f) => f.str));
   const speedLaps = racing.map((l) => resampleLap(l, grid, (f) => f.spd));
 

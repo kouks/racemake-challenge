@@ -92,11 +92,7 @@ function diagnoseCorner(
   const b = cornerLapMetrics(best, corner);
   const w = cornerLapMetrics(worst, corner);
   const deltaMs = deltaOverWindow(trace, corner.startPos, corner.endPos);
-  const approachDeltaMs = deltaOverWindow(
-    trace,
-    approachStartPos,
-    corner.startPos,
-  );
+  const approachDeltaMs = deltaOverWindow(trace, approachStartPos, corner.startPos);
   const observations: string[] = [];
 
   if (b && w) {
@@ -113,9 +109,7 @@ function diagnoseCorner(
     } else if (b.braked && w.braked) {
       const dBrake = w.maxBrake - b.maxBrake;
       if (Math.abs(dBrake) >= 0.1) {
-        observations.push(
-          `peak brake ${w.maxBrake.toFixed(2)} vs ${b.maxBrake.toFixed(2)}`,
-        );
+        observations.push(`peak brake ${w.maxBrake.toFixed(2)} vs ${b.maxBrake.toFixed(2)}`);
       }
       if (w.brakePos !== null && b.brakePos !== null) {
         const dPos = w.brakePos - b.brakePos;
@@ -160,10 +154,7 @@ function diagnoseCorner(
   };
 }
 
-export function localiseLoss(
-  racing: Lap[],
-  corners: Corner[],
-): LossReport | null {
+export function localiseLoss(racing: Lap[], corners: Corner[]): LossReport | null {
   const timed = racing.filter((l) => l.lapTimeMs !== null);
   if (timed.length < 2 || corners.length === 0) return null;
 
@@ -172,8 +163,7 @@ export function localiseLoss(
   const trace = deltaTrace(best, worst);
 
   const sections = buildSections(corners);
-  for (const s of sections)
-    s.deltaMs = deltaOverWindow(trace, s.startPos, s.endPos);
+  for (const s of sections) s.deltaMs = deltaOverWindow(trace, s.startPos, s.endPos);
 
   const gapMs = worst.lapTimeMs! - best.lapTimeMs!;
 
