@@ -9,7 +9,7 @@
  * We gate on physical ceilings rather than magic percentiles: a GT/prototype does not
  * exceed ~360 km/h or ~12000 rpm, and pedals live in [0, 1]. These ceilings sit far above
  * everything legitimate in the stint (max real speed 256 km/h, max real rpm ~8800), so
- * they only ever fire on genuine corruption. We also require finite numbers and a sane
+ * they only ever fire on actual corruption. We also require finite numbers and a sane
  * gear. Every rejection is recorded, nothing is dropped silently.
  */
 
@@ -43,8 +43,10 @@ export function frameRejectReasons(f: DecodedFrame): string[] {
     reasons.push("non-finite channel");
   }
   if (f.pos < 0 || f.pos > 1) reasons.push(`pos out of [0,1]: ${f.pos}`);
-  if (f.spd < 0 || f.spd > LIMITS.spdMax) reasons.push(`spd out of range: ${f.spd}`);
-  if (f.rpm < 0 || f.rpm > LIMITS.rpmMax) reasons.push(`rpm out of range: ${f.rpm}`);
+  if (f.spd < 0 || f.spd > LIMITS.spdMax)
+    reasons.push(`spd out of range: ${f.spd}`);
+  if (f.rpm < 0 || f.rpm > LIMITS.rpmMax)
+    reasons.push(`rpm out of range: ${f.rpm}`);
   if (f.thr < 0 || f.thr > 1) reasons.push(`thr out of [0,1]: ${f.thr}`);
   if (f.brk < 0 || f.brk > 1) reasons.push(`brk out of [0,1]: ${f.brk}`);
   if (f.gear < LIMITS.gearMin || f.gear > LIMITS.gearMax) {

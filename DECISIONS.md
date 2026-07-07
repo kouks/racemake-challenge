@@ -7,7 +7,7 @@ physical bound, never a magic constant fitted to this one track.
 ## Thresholds
 
 - **Frame rejection, spd ≤ 360 km/h, rpm ≤ 12000** (`ingest/clean.ts`). Physical ceilings, set
-  far above anything real (max legit speed 256, rpm ~8800), so they only ever fire on genuine
+  far above anything real (max legit speed 256, rpm ~8800), so they only ever fire on actual
   corruption, the one 4021 km/h / 64510 rpm frame. Not percentile-based: a hard physical bound is
   clearer and can't drift with the data.
 - **Corner enter/exit, 0.25 and 0.12 of the way from baseline to peak** (`track/corners.ts`).
@@ -68,8 +68,7 @@ than the code.
 - **Over-rotation (using track width) explains the >180° hairpin.** Also rejected: over a corner
   bounded by straights the car's slip ≈ 0, so _net_ heading change = the geometric corner angle;
   momentary over-rotation nets out. The data shows **no countersteer** at any corner and ±1° mean
-  steering on the straights, no borrowed rotation. Independently, the 84 km/h apex ⇒ ~42 m radius
-  ⇒ genuinely >180°. The hairpin really is a >180° corner; the reconstruction is right.
+  steering on the straights, no borrowed rotation.
 - **Steering saturation as the curvature model.** `κ = str/(1+c·|str|)` closed the loop ~10×
   better but made the hairpin _bigger_ (it flattens all corners toward equal, so heading tracks
   arc length). Dropped in favour of drawing true angles for ordinary loops.
@@ -78,8 +77,7 @@ than the code.
 
 ## Honest limitations
 
-- The **track map is a schematic**, not a survey: a genuine >180° hairpin can self-touch in plan
-  view (correct, not a bug), and the balanced figure-8 has higher residual reconstruction drift.
+- The **track map is a schematic**, not a survey: a >180° hairpin can self-touch in the generated track layout.
 - The **radio LLM guardrail** catches fabricated digits and wrong corner numbers; a number spelled
   in words ("two seconds") would slip the digit check, the system prompt forbids it, but the digit
   guard is the hard stop.

@@ -13,9 +13,12 @@ async function cornersWithEdit(
   start: number,
   end: number,
 ) {
-  const doc = JSON.parse(await Bun.file("fixtures/hard.telemetry.json").text()) as StintDocument;
+  const doc = JSON.parse(
+    await Bun.file("fixtures/hard.telemetry.json").text(),
+  ) as StintDocument;
   for (const f of doc.frames) {
-    if (f.pos >= start && f.pos <= end) edit(f, (f.pos - start) / (end - start));
+    if (f.pos >= start && f.pos <= end)
+      edit(f, (f.pos - start) / (end - start));
   }
   const { clean } = cleanFrames(decodeFrames(doc.frames));
   return detectCorners(buildTrackModel(segmentLaps(clean))).corners;
@@ -61,7 +64,9 @@ describe("corner detection", () => {
     const braked = cornersFromLaps(a.laps, [3]);
     expect(flat.length).toBe(braked.length);
     for (let i = 0; i < flat.length; i++) {
-      expect(Math.abs(flat[i]!.apexPos - braked[i]!.apexPos)).toBeLessThan(0.01);
+      expect(Math.abs(flat[i]!.apexPos - braked[i]!.apexPos)).toBeLessThan(
+        0.01,
+      );
     }
   });
 
@@ -89,7 +94,11 @@ describe("corner detection", () => {
     const grid = a.model.grid;
     let maxSteerIdx = 0;
     for (let j = 0; j < grid.length; j++) {
-      if (grid[j]! >= t2.startPos && grid[j]! <= t2.endPos && a.model.absSteer[j]! > a.model.absSteer[maxSteerIdx]!) {
+      if (
+        grid[j]! >= t2.startPos &&
+        grid[j]! <= t2.endPos &&
+        a.model.absSteer[j]! > a.model.absSteer[maxSteerIdx]!
+      ) {
         maxSteerIdx = j;
       }
     }

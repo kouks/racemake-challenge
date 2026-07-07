@@ -6,7 +6,9 @@ let cached: Analysis | null = null;
 /** Analyse the bundled stint once and share it across tests. */
 export async function bundledAnalysis(): Promise<Analysis> {
   if (cached) return cached;
-  const doc = JSON.parse(await Bun.file("fixtures/hard.telemetry.json").text()) as StintDocument;
+  const doc = JSON.parse(
+    await Bun.file("fixtures/hard.telemetry.json").text(),
+  ) as StintDocument;
   cached = analyzeStint(doc);
   return cached;
 }

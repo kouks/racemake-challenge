@@ -63,11 +63,8 @@ fixtures); malformed frames get a descriptive `400`. Example:
 
 ## Fixtures
 
-- [`fixtures/hard.telemetry.json`](fixtures/hard.telemetry.json), the recorded stint: a single
-  loop with a genuine >180° hairpin. Worst lap loses ~0.55 s, 80 % of it at one flat corner the
-  driver needlessly braked for.
-- [`fixtures/basic.telemetry.json`](fixtures/basic.telemetry.json), a balanced figure-8 track
-  (net steering ≈ 0); reconstructs as a self-crossing layout.
+- [`fixtures/hard.telemetry.json`](fixtures/hard.telemetry.json), the recorded stint Worst lap loses ~0.55 s, 80 % of it at one flat corner the driver needlessly braked for.
+- [`fixtures/basic.telemetry.json`](fixtures/basic.telemetry.json), a balanced figure-8 track (net steering ≈ 0); reconstructs as a self-crossing layout.
 
 ## Layout
 
@@ -89,8 +86,7 @@ tests/                unit + API e2e tests (fixtures-driven)
 - Detection thresholds are derived from each stint's own distribution (corner enter/exit from the
   steering baseline-to-peak range; racing-lap band from the median), so they travel to other
   tracks and cars rather than being hard-coded to this one.
-- The track map is a **schematic**: a genuinely >180° hairpin can self-touch in plan view, and a
-  balanced figure-8 is the hard case for steering-only reconstruction (higher residual drift).
+- The track map is a **schematic**: a hairpin can self-touch in the generated track layout.
 - The optional LLM (`?llm=1`) needs `ANTHROPIC_API_KEY`; the validator guarding it catches
   fabricated corners and digits (a number spelled in words would slip the digit check, the system
   prompt forbids it, but the digit guard is the hard stop). Model via `RADIO_LLM_MODEL`.

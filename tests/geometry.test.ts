@@ -12,7 +12,9 @@ async function reconstructOf(path: string) {
   const { clean } = cleanFrames(decodeFrames(doc.frames));
   const laps = segmentLaps(clean);
   const { corners } = detectCorners(buildTrackModel(laps));
-  const best = racingLaps(laps).reduce((a, b) => (b.lapTimeMs! < a.lapTimeMs! ? b : a));
+  const best = racingLaps(laps).reduce((a, b) =>
+    b.lapTimeMs! < a.lapTimeMs! ? b : a,
+  );
   return { geo: reconstructTrack(best, corners), corners };
 }
 
@@ -41,12 +43,19 @@ describe("track reconstruction: winding detection", () => {
 describe("track reconstruction: drawn turn direction matches the corner label", () => {
   // The reconstructed path's chirality at each apex must agree with the corner's L/R label —
   // otherwise the SVG draws right-handers as left-handers (a sign error in the heading integral).
-  for (const path of ["fixtures/hard.telemetry.json", "fixtures/basic.telemetry.json"]) {
+  for (const path of [
+    "fixtures/hard.telemetry.json",
+    "fixtures/basic.telemetry.json",
+  ]) {
     test(path, async () => {
       const { geo, corners } = await reconstructOf(path);
       const P = geo.points;
       const near = (pos: number) =>
-        P.reduce((bi, p, i) => (Math.abs(p.pos - pos) < Math.abs(P[bi]!.pos - pos) ? i : bi), 0);
+        P.reduce(
+          (bi, p, i) =>
+            Math.abs(p.pos - pos) < Math.abs(P[bi]!.pos - pos) ? i : bi,
+          0,
+        );
       for (const c of corners) {
         const i = near(c.apexPos);
         const lo = Math.max(0, i - 8);

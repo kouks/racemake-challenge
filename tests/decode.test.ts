@@ -1,5 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { decodeFrame, decodeTyres, TEMPERATURE_SCALE } from "../src/ingest/decode.ts";
+import {
+  decodeFrame,
+  decodeTyres,
+  TEMPERATURE_SCALE,
+} from "../src/ingest/decode.ts";
 import type { WireFrame } from "../src/types.ts";
 
 describe("fixed-point tyre decode", () => {

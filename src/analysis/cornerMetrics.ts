@@ -59,8 +59,12 @@ export function cornerLapMetrics(lap: Lap, c: Corner): CornerLapMetrics | null {
   const braked = maxBrake >= BRAKE_ON;
 
   const firstBrake = frames.find((f) => f.brk >= BRAKE_ON) ?? null;
-  const apexIdx = frames.reduce((best, f, i) => (f.spd < frames[best]!.spd ? i : best), 0);
-  const backToThrottle = frames.slice(apexIdx).find((f) => f.thr >= FULL_THROTTLE) ?? null;
+  const apexIdx = frames.reduce(
+    (best, f, i) => (f.spd < frames[best]!.spd ? i : best),
+    0,
+  );
+  const backToThrottle =
+    frames.slice(apexIdx).find((f) => f.thr >= FULL_THROTTLE) ?? null;
 
   return {
     lapNumber: lap.lapNumber,

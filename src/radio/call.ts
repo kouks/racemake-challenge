@@ -47,7 +47,8 @@ function allowedNumbers(f: RadioFacts): AllowedValue[] {
   for (const b of [f.maxBrakeWorst, f.maxBrakeBest]) {
     vals.push({ value: b, tol: 0.05 }, { value: b * 100, tol: 5 });
   }
-  if (f.corner.apexGear !== null) vals.push({ value: f.corner.apexGear, tol: 0.1 });
+  if (f.corner.apexGear !== null)
+    vals.push({ value: f.corner.apexGear, tol: 0.1 });
   return vals;
 }
 
@@ -110,13 +111,21 @@ function selectCause(f: RadioFacts): {
 }
 
 /** Reject a call that invents a corner or a number. Returns the specific violations. */
-export function validateCall(text: string, f: RadioFacts): { ok: boolean; violations: string[] } {
+export function validateCall(
+  text: string,
+  f: RadioFacts,
+): { ok: boolean; violations: string[] } {
   const violations: string[] = [];
 
   // 1. Corner references must all point at the diagnosed corner.
-  const turnRefs = [...text.matchAll(/\b(?:turn|corner|t)\s*#?(\d+)\b/gi)].map((m) => Number(m[1]));
+  const turnRefs = [...text.matchAll(/\b(?:turn|corner|t)\s*#?(\d+)\b/gi)].map(
+    (m) => Number(m[1]),
+  );
   for (const t of turnRefs) {
-    if (t !== f.corner.id) violations.push(`references Turn ${t}, but the loss is at Turn ${f.corner.id}`);
+    if (t !== f.corner.id)
+      violations.push(
+        `references Turn ${t}, but the loss is at Turn ${f.corner.id}`,
+      );
   }
 
   // 2. Every number must be one we computed (within tolerance).
@@ -141,7 +150,9 @@ export function renderTemplate(f: RadioFacts): string {
   const Advice = advice.charAt(0).toUpperCase() + advice.slice(1);
   const conf = f.corner.confidence < 0.5 ? " (low confidence on this one)" : "";
   // For a decisive loss, quantify it; for a non-finding, don't dress up noise as a costly mistake.
-  const tail = weak ? "" : ` That corner cost you ${lossS}s, ${share}% of the lap.`;
+  const tail = weak
+    ? ""
+    : ` That corner cost you ${lossS}s, ${share}% of the lap.`;
   return `${lap}, ${turn}: ${cause}. ${Advice}.${tail}${conf}`;
 }
 
@@ -149,7 +160,9 @@ export function renderTemplate(f: RadioFacts): string {
  * Ask an LLM to phrase the call, then validate it. Requires ANTHROPIC_API_KEY. Any rejected
  * draft is returned alongside the fallback so the caller can see what was refused.
  */
-async function llmCall(f: RadioFacts): Promise<{ text: string; violations: string[] } | null> {
+async function llmCall(
+  f: RadioFacts,
+): Promise<{ text: string; violations: string[] } | null> {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) return null;
   const model = process.env.RADIO_LLM_MODEL ?? "claude-haiku-4-5-20251001";
@@ -190,7 +203,10 @@ async function llmCall(f: RadioFacts): Promise<{ text: string; violations: strin
 }
 
 /** Produce the radio call. Uses the LLM only when opted in AND it passes validation. */
-export async function generateRadioCall(f: RadioFacts, opts: { useLLM?: boolean } = {}): Promise<RadioCall> {
+export async function generateRadioCall(
+  f: RadioFacts,
+  opts: { useLLM?: boolean } = {},
+): Promise<RadioCall> {
   const template = renderTemplate(f);
   if (!opts.useLLM) return { text: template, source: "template" };
 
@@ -201,6 +217,8 @@ export async function generateRadioCall(f: RadioFacts, opts: { useLLM?: boolean 
   return {
     text: template,
     source: "template",
-    ...(draft ? { rejectedDraft: { text: draft.text, violations: draft.violations } } : {}),
+    ...(draft
+      ? { rejectedDraft: { text: draft.text, violations: draft.violations } }
+      : {}),
   };
 }

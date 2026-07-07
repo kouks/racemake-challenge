@@ -11,7 +11,12 @@
  * units, so it passes through unchanged.
  */
 
-import type { DecodedFrame, TyreTempsC, WireFrame, WireTyres } from "../types.ts";
+import type {
+  DecodedFrame,
+  TyreTempsC,
+  WireFrame,
+  WireTyres,
+} from "../types.ts";
 
 /** Fixed-point scale the recorder applies to tyre temperatures: wire value = °C × 10. */
 export const TEMPERATURE_SCALE = 10;
