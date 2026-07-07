@@ -171,7 +171,7 @@ async function llmCall(
     "You are a race engineer giving a driver one short radio call. Rules: use ONLY the numbers " +
     "in the provided facts with their respective unit; never invent a distance, speed, corner number, or time; refer only to " +
     "the corner named in the facts. One sentence, direct, numbers not adjectives." +
-    "Avoid stating instructions that are too specific - like which speed to hit exactly - rather point out the differences";
+    "Avoid stating instructions that are too specific - like which speed to hit (to need) exactly - rather point out the differences";
   const prompt = `Facts (JSON):\n${JSON.stringify(f, null, 2)}\n\nWrite the radio call.`;
 
   try {

@@ -376,6 +376,6 @@ tests/                unit + API e2e tests (fixtures-driven)
       "leftRightSpreadC": 3.567
     }
   },
-  "radioCall": "Lap 3, Turn 2 (left): you braked to 0.40 and lost the entry \u2014 down to 177 km/h, where your best lap ran it flat at 214. It's a flat kink \u2014 off the brake, take it flat. That corner cost you 0.4s \u2014 80% of the lap."
+  "radioCall": "Turn 1: you're carrying 13 km/h too much entry speed, costing you the exit by 8 km/h—back out earlier and let the car rotate."
 }
 ```
